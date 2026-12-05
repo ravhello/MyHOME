@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "simulation": true,
+  "room": "Reading room",
+  "source_revision": "e47e0aa6b630d926edf054bc183238937eb90080",
+  "steps": [
+    {
+      "id": "scene",
+      "label": "Reading scene",
+      "service": "myhome.scenario_command",
+      "method": "activate",
+      "who": 0,
+      "builder": "build_scenario_command",
+      "parameters": {
+        "where": "87",
+        "operation": "activate",
+        "scenario": 3
+      },
+      "frame": "*0*3*87##",
+      "state_before": "inactive",
+      "state_after": "active",
+      "display_before": "Inactive",
+      "display_after": "Active",
+      "room_state_before": {
+        "scene": "inactive",
+        "temperature": 19.0,
+        "audio": 16
+      },
+      "room_state_after": {
+        "scene": "active",
+        "temperature": 19.0,
+        "audio": 16
+      }
+    },
+    {
+      "id": "temperature",
+      "label": "Heating target",
+      "service": "myhome.thermo_zone_command",
+      "method": "manual",
+      "who": 4,
+      "builder": "build_zone_command",
+      "parameters": {
+        "where": "84",
+        "operation": "manual",
+        "mode_family": "heat",
+        "temperature": 21.0
+      },
+      "frame": "*#4*84*#14*0210*1##",
+      "state_before": 19.0,
+      "state_after": 21.0,
+      "display_before": "19.0 °C",
+      "display_after": "21.0 °C",
+      "room_state_before": {
+        "scene": "active",
+        "temperature": 19.0,
+        "audio": 16
+      },
+      "room_state_after": {
+        "scene": "active",
+        "temperature": 21.0,
+        "audio": 16
+      }
+    },
+    {
+      "id": "audio",
+      "label": "Speaker volume",
+      "service": "myhome.audio_zone_command",
+      "method": "set_volume",
+      "who": 22,
+      "builder": "build_audio_zone_command",
+      "parameters": {
+        "area": 8,
+        "point": 7,
+        "operation": "set_volume",
+        "volume": 24
+      },
+      "frame": "*#22*3#8#7*#1*23##",
+      "state_before": 16,
+      "state_after": 24,
+      "display_before": "16 / 32",
+      "display_after": "24 / 32",
+      "room_state_before": {
+        "scene": "active",
+        "temperature": 21.0,
+        "audio": 16
+      },
+      "room_state_after": {
+        "scene": "active",
+        "temperature": 21.0,
+        "audio": 24
+      }
+    }
+  ]
+}

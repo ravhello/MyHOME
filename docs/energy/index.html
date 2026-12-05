@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try a synthetic OpenWebNet active-power readback from the MyHOME fork.">
+  <meta name="color-scheme" content="dark">
+  <title>MyHOME · Active power readback</title>
+  <link rel="stylesheet" href="../assets/readback-demo.css">
+  <script src="../assets/readback-demo.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-content">
+      <a class="wordmark" href="../">MyHOME showcase</a>
+      <a href="https://github.com/ravhello/MyHOME">GitHub repository</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <header class="intro">
+      <p class="mode">Offline simulation</p>
+      <h1>What is this lamp drawing?</h1>
+      <p>Replay a read-only OpenWebNet request with a synthetic meter response from the MyHOME fork.</p>
+    </header>
+
+    <section class="demo" aria-label="Active power readback demo">
+      <figure class="frame">
+        <img src="../assets/readback-lamp.jpg" width="1672" height="941"
+             alt="A lit desk lamp beside a tablet that displays a simulated power meter">
+        <div id="tablet-overlay" class="tablet-overlay" aria-hidden="true"></div>
+      </figure>
+
+      <div class="controls">
+        <button type="button" class="primary" id="read-power" disabled>Read active power</button>
+        <output id="meter-result" role="status" aria-live="polite">Loading replay data…</output>
+      </div>
+      <noscript><p class="fallback">Open the <a href="../assets/readback-replay.json">synthetic replay data</a> to inspect the reading.</p></noscript>
+    </section>
+
+    <details class="trace">
+      <summary>Inspect the OpenWebNet replay</summary>
+      <dl>
+        <div><dt>Service</dt><dd><code id="service-name">myhome.energy_request</code></dd></div>
+        <div><dt>Operation</dt><dd><code id="request-name">active_power</code></dd></div>
+        <div><dt>Synthetic request</dt><dd><code id="request-frame">—</code></dd></div>
+        <div><dt>Synthetic response</dt><dd><code id="response-frame">—</code></dd></div>
+      </dl>
+      <a href="../assets/readback-replay.json">View the validated fixture</a>
+    </details>
+
+    <footer><a href="https://github.com/OpenWebNet-HA/MyHOME/pull/211">View the proposed upstream contribution</a></footer>
+  </main>
+</body>
+</html>

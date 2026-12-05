@@ -140,7 +140,7 @@
     }
 
     if (typeof document!=="undefined") {
-        fetch(new URL("assets/readback-replay.json",document.baseURI))
+        fetch(new URL("readback-replay.json", document.currentScript.src))
             .then((response)=>{
                 if (!response.ok) throw new Error("Replay data unavailable.");
                 return response.json();
