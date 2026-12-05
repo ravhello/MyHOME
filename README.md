@@ -5,13 +5,14 @@
 A fork of [OpenWebNet-HA/MyHOME](https://github.com/OpenWebNet-HA/MyHOME) exploring
 typed OpenWebNet services for BTicino installations in Home Assistant.
 
-**[Try the offline demo](https://ravhello.github.io/MyHOME/)** · [Extension source](https://github.com/ravhello/MyHOME/tree/feat/openwebnet-expansion-and-examples) · [Current upstream installation](https://github.com/OpenWebNet-HA/MyHOME#installation)
+**[Explore the Home Assistant showcase](https://ravhello.github.io/MyHOME/)** · [Watch the HD walkthrough](https://ravhello.github.io/MyHOME/assets/myhome-showcase.mp4) · [Extension source](https://github.com/ravhello/MyHOME/tree/feat/openwebnet-expansion-and-examples) · [Current upstream installation](https://github.com/OpenWebNet-HA/MyHOME#installation)
 
-![A lit desk lamp and a tablet showing a simulated 28 W active-power readback](docs/assets/myhome-energy-demo.gif)
+![A Home Assistant dashboard requests a BTicino reading scene, sets the heat target to 21 °C and adjusts zone audio to 24 out of 32](docs/assets/myhome-showcase.gif)
 
-The demo replays a synthetic meter response through the fork's published parser.
-Press **Read active power** to see a typed `myhome.energy_request` and the
-resulting **28 W**. Expand the details to inspect the OpenWebNet request and reply.
+Follow one simulated comfort routine. Request a scene, set the heating target,
+then adjust the room's radio volume. The showcase uses the extension's real
+OpenWebNet command builders. Open the frame details to see how each Home
+Assistant service becomes a protocol command for the BTicino gateway.
 
 ## What the extension adds
 
@@ -40,7 +41,7 @@ for current Home Assistant installations.
 The original integration is maintained by the OpenWebNet-HA contributors.
 This fork and its extension use the same [AGPL-3.0 license](LICENSE).
 
-## Reproduce the readback
+## Verify the showcase
 
 From this checkout, prepare a separate checkout of the published extension
 revision and run the offline checks with Python 3.13 in a virtual environment.
@@ -49,10 +50,11 @@ revision and run the offline checks with Python 3.13 in a virtual environment.
 git fetch origin feat/openwebnet-expansion-and-examples
 git worktree add --detach ../myhome-extension e47e0aa6b630d926edf054bc183238937eb90080
 python -m pip install OWNd==0.7.48 pytest PyYAML
-python tools/build_energy_replay.py --feature-checkout ../myhome-extension --check
+python tools/build_home_showcase.py --feature-checkout ../myhome-extension --check
 cd ../myhome-extension
 python -m pytest tests -q
 ```
 
-The check uses the published request builder and response parser with a fictional
-meter address and reply. It runs locally without Home Assistant or a gateway.
+The check generates the three command frames from fictional device settings.
+The dashboard effects are simulated. The verification runs locally without a
+Home Assistant instance or a gateway.
