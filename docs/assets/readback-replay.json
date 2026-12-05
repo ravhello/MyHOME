@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "simulation": true,
+  "service": "myhome.energy_request",
+  "request": "active_power",
+  "request_frame": "*#18*79#0*113##",
+  "response_frame": "*#18*79#0*113*28##",
+  "value_w": 28
+}

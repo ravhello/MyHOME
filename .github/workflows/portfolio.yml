@@ -1,0 +1,44 @@
+name: Portfolio checks
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ravhello/MyHOME
+          ref: e47e0aa6b630d926edf054bc183238937eb90080
+          path: .myhome-extension
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+
+      - name: Install test dependencies
+        run: python -m pip install OWNd==0.7.48 pytest PyYAML
+
+      - name: Check the published replay
+        run: python tools/build_energy_replay.py --feature-checkout .myhome-extension --check
+
+      - name: Run the extension tests
+        working-directory: .myhome-extension
+        run: python -m pytest tests -q
+
+      - name: Check demo JavaScript
+        run: node --check docs/assets/readback-demo.js
