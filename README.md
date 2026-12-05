@@ -1,29 +1,58 @@
-# What's up?
+# MyHOME · OpenWebNet extensions
 
-I'm afraid it's time to be blunt, I cannot maintain this integration any longer, not in any meaningful way at least.
+[![Portfolio checks](https://github.com/ravhello/MyHOME/actions/workflows/portfolio.yml/badge.svg)](https://github.com/ravhello/MyHOME/actions/workflows/portfolio.yml)
 
-I'm open for someone to take over this and OWNd's repositories.  
-I'd strongly prefer someone who has extensive experience with a proper development workflow, since I feel that's something that has been missing from this project.  
-I'd love for this to become a core integration one day but I have no idea how much work would be needed to achieve that.
+A fork of [OpenWebNet-HA/MyHOME](https://github.com/OpenWebNet-HA/MyHOME) exploring
+typed OpenWebNet services for BTicino installations in Home Assistant.
 
-Anyway, If you think you can take over code ownership for this, let me know.
+**[Try the offline demo](https://ravhello.github.io/MyHOME/)** · [Extension source](https://github.com/ravhello/MyHOME/tree/feat/openwebnet-expansion-and-examples) · [Current upstream installation](https://github.com/OpenWebNet-HA/MyHOME#installation)
 
-# MyHOME
-MyHOME integration for Home-Assistant
+![A lit desk lamp and a tablet showing a simulated 28 W active-power readback](docs/assets/myhome-energy-demo.gif)
 
-## Installation
-The integration is able to install the gateway via the Home-Assistant graphical user interface, configuring the different devices needs to be done in YAML files however.
+The demo replays a synthetic meter response through the fork's published parser.
+Press **Read active power** to see a typed `myhome.energy_request` and the
+resulting **28 W**. Expand the details to inspect the OpenWebNet request and reply.
 
-Some common gateways should be auto-discovered, but it is still possible to force the inclusion of a gateway not discovered. One limitation however is that the gateway needs to be in the same network as your Home-Assistant instance.
+## What the extension adds
 
-It is possible that upon first install (and updates), the OWNd listener process crashes and you do not get any status feedback on your devices. If such is the case, a restart of Home Assistant should solve the issue.
+The [extension branch](https://github.com/ravhello/MyHOME/tree/feat/openwebnet-expansion-and-examples) packages OpenWebNet operations as Home
+Assistant services with named arguments and structured readbacks. It also
+provides reusable examples with fictional entity names and placeholder secrets.
 
-## BEWARE
+| Area | Examples in the extension branch |
+| --- | --- |
+| Metering and diagnostics | Active power, energy history, gateway firmware and uptime |
+| Scenes and virtual controls | Scenario activation, scene programmer and CEN/CEN Plus controls |
+| Climate and media | Thermoregulation, audio zones, radio and video helpers |
+| Setup and dashboards | Gateway and entity YAML, packages and sample Lovelace views |
 
-If you've been using this integration in version 0.8 and prior, configuration structure has changed and you need to create and populate the appropriate config file. See below for instructions.
+The [service reference](https://github.com/ravhello/MyHOME/blob/feat/openwebnet-expansion-and-examples/docs/extended-openwebnet-services.md)
+and [example configuration](https://github.com/ravhello/MyHOME/tree/feat/openwebnet-expansion-and-examples/examples)
+describe the branch.
 
+## Project history
 
-## Configuration and use
+The extension was proposed in [upstream PR #211](https://github.com/OpenWebNet-HA/MyHOME/pull/211).
+It is a historical contribution based on MyHOME `0.9.3`. Upstream subsequently
+moved to the v2 architecture. Follow the [upstream releases and installation guide](https://github.com/OpenWebNet-HA/MyHOME)
+for current Home Assistant installations.
 
-Please find the [configuration](https://github.com/anotherjulien/MyHOME/wiki/Configuration) on the project's wiki!  
-[Advanced uses](https://github.com/anotherjulien/MyHOME/wiki/Advanced-uses) are also listed in the wiki.
+The original integration is maintained by the OpenWebNet-HA contributors.
+This fork and its extension use the same [AGPL-3.0 license](LICENSE).
+
+## Reproduce the readback
+
+From this checkout, prepare a separate checkout of the published extension
+revision and run the offline checks with Python 3.13 in a virtual environment.
+
+```sh
+git fetch origin feat/openwebnet-expansion-and-examples
+git worktree add --detach ../myhome-extension e47e0aa6b630d926edf054bc183238937eb90080
+python -m pip install OWNd==0.7.48 pytest PyYAML
+python tools/build_energy_replay.py --feature-checkout ../myhome-extension --check
+cd ../myhome-extension
+python -m pytest tests -q
+```
+
+The check uses the published request builder and response parser with a fictional
+meter address and reply. It runs locally without Home Assistant or a gateway.
