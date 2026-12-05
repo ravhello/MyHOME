@@ -35,6 +35,17 @@ def test_all_example_yaml_files_parse():
             yaml.load(handle, Loader=ExampleLoader)
 
 
+def test_ha_configuration_example_uses_ui_gateway_setup():
+    path = EXAMPLES_DIR / "configuration.example.yaml"
+    with path.open("r", encoding="utf-8") as handle:
+        configuration = yaml.load(handle, Loader=ExampleLoader)
+
+    assert "myhome" not in configuration
+    assert "google_assistant" not in configuration
+    for dashboard in configuration["lovelace"]["dashboards"]:
+        assert "-" in dashboard
+
+
 def test_audio_dashboard_example_is_present_and_contains_radio_controls():
     path = EXAMPLES_DIR / "lovelace" / "dashboard_audio.example.yaml"
     with path.open("r", encoding="utf-8") as handle:

@@ -5,9 +5,9 @@ These files are intentionally generic and contain no real MAC addresses, passwor
 ## Files
 
 - `configuration.example.yaml`
-  Minimal Home Assistant configuration showing how to include `myhome.yaml`, packages and YAML dashboards.
+  Home Assistant snippets for optional packages and YAML dashboards.
 - `myhome.example.yaml`
-  Generic multi-gateway MyHOME setup with lights, shutters, thermoregulation, load control, scene programmer, alarm panel, lighting management and video.
+  Standalone device configuration for multiple MyHOME gateways, with lights, shutters, thermoregulation, load control, scene programmer, alarm panel, lighting management and video.
 - `secrets.example.yaml`
   Placeholders for values that should never be committed.
 - `packages/`
@@ -17,11 +17,19 @@ These files are intentionally generic and contain no real MAC addresses, passwor
 - `google_assistant/`
   Example `entity_config` entries for exposing MyHOME entities safely.
 
-## Usage
+## Gateway and device setup
 
-1. Copy the files you need into your Home Assistant config directory.
-2. Replace placeholder values such as MAC addresses, hosts and entity IDs.
-3. Keep real credentials in `secrets.yaml` or UI-managed config entries, never in git.
+1. Copy `myhome.example.yaml` to `myhome.yaml` in your Home Assistant configuration directory. Replace the placeholder gateway MACs, OpenWebNet addresses and entity IDs with values for your installation.
+2. In **Settings → Devices & services → Add integration**, select **MyHOME** and add your gateway. Supply the gateway credentials there if requested.
+3. MyHOME reads `/config/myhome.yaml` by default. If your configuration is stored elsewhere, set the device file path in the integration options. Keep this file separate from `configuration.yaml`, which should have no top-level `myhome:` key.
+
+## Optional packages and dashboards
+
+Merge the relevant sections from `configuration.example.yaml` into your existing Home Assistant configuration. Copy only the packages and dashboards you need into the corresponding directories and adapt their entity IDs. For packages loaded with `!include_dir_named`, rename each selected `*.example.yaml` file to `*.yaml` so its filename becomes a valid package name.
+
+The Google Assistant example provides only an `entity_config` mapping. Use it under an existing [Google Assistant integration](https://www.home-assistant.io/integrations/google_assistant/), with that integration's own credentials and project settings.
+
+Store gateway credentials in the UI-managed integration entry and keep any secrets for optional Home Assistant packages in a private `secrets.yaml`. The standalone `myhome.yaml` file uses plain YAML.
 
 ## Placeholders used here
 
