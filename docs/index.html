@@ -4,57 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Try a simulated MyHOME routine for a BTicino reading room controlled through Home Assistant.">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <title>MyHOME fork · Reading room showcase</title>
+  <link rel="icon" href="/assets/portfolio/favicon.png" type="image/png">
   <link rel="stylesheet" href="assets/home-showcase.css">
+  <link rel="stylesheet" href="assets/project-portfolio.css">
+  <link rel="stylesheet" href="/assets/portfolio/v1.css">
   <script src="assets/home-showcase.js" defer></script>
 </head>
-<body>
-  <header class="masthead">
-    <div class="wrap masthead-content">
-      <span class="wordmark">MyHOME fork</span>
-      <a href="https://github.com/ravhello/MyHOME">GitHub repository</a>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <header class="intro">
-      <p class="mode">Offline simulation</p>
-      <h1>One BTicino home, managed in Home Assistant</h1>
-      <p>Run a fictional reading routine through the MyHOME fork’s OpenWebNet services. Try a scene, set a climate target and adjust the radio volume.</p>
-      <p><a href="assets/myhome-showcase.mp4">Watch the HD walkthrough</a></p>
-    </header>
-
-    <section class="demo" aria-label="MyHOME reading room demo">
-      <p id="showcase-status" class="loading" role="status">Loading the simulated routine…</p>
-      <noscript><p class="loading">Open the <a href="assets/home-showcase.json">synthetic routine fixture</a> to inspect the commands.</p></noscript>
-      <div id="showcase-body" hidden>
-        <div id="showcase-visual" class="showcase-visual"></div>
-        <div class="controls">
-          <div class="buttons" role="group" aria-label="Simulated room controls">
-            <button type="button" class="primary" id="run-routine">Play routine</button>
-            <button type="button" data-control="scene">Activate reading scene</button>
-            <button type="button" data-control="temperature">Set target to 21 °C</button>
-            <button type="button" data-control="audio">Set volume to 24 / 32</button>
+<body class="portfolio-page home-portfolio">
+  <a class="project-skip" href="#content">Skip to content</a>
+  <header class="portfolio-bar"><div class="portfolio-bar-inner">
+  <a class="portfolio-brand" href="/"><span class="portfolio-wordmark" aria-hidden="true">RR</span><span>Riccardo Ravello</span></a>
+  <nav class="portfolio-nav" aria-label="Portfolio"><a href="/#projects">Projects</a><a href="https://github.com/ravhello/MyHOME">GitHub <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+  <main id="content">
+    <section class="project-hero home-hero" aria-labelledby="home-title">
+      <div class="project-wrap">
+        <header class="home-intro">
+          <div>
+            <h1 id="home-title">MyHOME for Home Assistant</h1>
+            <p class="project-lead">Run a simulated BTicino reading routine. Activate the scene, set the heating target and adjust the speaker through OpenWebNet services.</p>
           </div>
-          <output id="showcase-output" class="sr-only" aria-live="polite"></output>
-        </div>
+          <div class="project-actions">
+            <a class="project-button" href="#routine">Try the control panel</a>
+            <a class="project-button project-button-secondary" href="assets/myhome-showcase.mp4">Watch the walkthrough</a>
+          </div>
+        </header>
+        <section class="demo home-demo" id="routine" aria-label="MyHOME reading room demo">
+          <p id="showcase-status" class="loading" role="status">Loading the simulated routine…</p>
+          <noscript><p class="loading">Open the <a href="assets/home-showcase.json">synthetic routine fixture</a> to inspect the commands.</p></noscript>
+          <div id="showcase-body" hidden>
+            <div id="showcase-visual" class="showcase-visual"></div>
+            <div class="controls">
+              <div class="buttons" role="group" aria-label="Simulated room controls">
+                <button type="button" class="primary" id="run-routine">Play routine</button>
+                <button type="button" data-control="scene">Activate reading scene</button>
+                <button type="button" data-control="temperature">Set target to 21 °C</button>
+                <button type="button" data-control="audio">Set volume to 24 / 32</button>
+              </div>
+              <output id="showcase-output" class="sr-only" aria-live="polite"></output>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
-
-    <details class="trace">
-      <summary>Inspect the synthetic commands</summary>
-      <dl id="command-details"></dl>
-      <a href="assets/home-showcase.json">View the validated fixture</a>
-    </details>
-
-    <footer>
-      <p>This replay uses the historical MyHOME 0.9.3 fork. The maintainers closed
-        <a href="https://github.com/OpenWebNet-HA/MyHOME/pull/211">upstream PR #211</a>
-        without merging it during the transition to v2.</p>
-      <p>For current Home Assistant installations, follow the
-        <a href="https://openwebnet-ha.github.io/MyHOME/latest/getting-started/installation/">upstream installation guide</a>.</p>
-    </footer>
+    <section class="project-section project-wrap" aria-labelledby="commands-title">
+      <h2 id="commands-title">Explore the OpenWebNet commands</h2>
+      <p>The routine uses a fictional room and command addresses. The replay shows the expected state after each command.</p>
+      <details class="trace">
+        <summary>Inspect the synthetic commands</summary>
+        <dl id="command-details"></dl>
+        <a href="assets/home-showcase.json">View the validated fixture</a>
+      </details>
+      <nav class="project-links" aria-label="More about the MyHOME fork">
+        <a href="energy/">Try the active-power readback</a>
+        <a href="https://github.com/OpenWebNet-HA/MyHOME/pull/211">Upstream PR #211 ↗</a>
+        <a href="https://openwebnet-ha.github.io/MyHOME/latest/getting-started/installation/">Current upstream installation guide ↗</a>
+      </nav>
+      <p class="project-detail">This replay uses the historical MyHOME 0.9.3 fork. The maintainers closed upstream PR #211 without merging it during the transition to v2.</p>
+    </section>
   </main>
+  <footer class="portfolio-footer project-wrap"><p>Recorded simulation of the MyHOME fork.</p></footer>
 </body>
 </html>
