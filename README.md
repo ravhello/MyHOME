@@ -2,10 +2,10 @@
 
 [![Portfolio checks](https://github.com/ravhello/MyHOME/actions/workflows/portfolio.yml/badge.svg)](https://github.com/ravhello/MyHOME/actions/workflows/portfolio.yml)
 
-A fork of [OpenWebNet-HA/MyHOME](https://github.com/OpenWebNet-HA/MyHOME) exploring
-typed OpenWebNet services for BTicino installations in Home Assistant.
+A historical fork of [OpenWebNet-HA/MyHOME](https://github.com/OpenWebNet-HA/MyHOME)
+with typed OpenWebNet services for BTicino installations in Home Assistant.
 
-**[Explore the Home Assistant showcase](https://ravhello.github.io/MyHOME/)** · [Watch the HD walkthrough](https://ravhello.github.io/MyHOME/assets/myhome-showcase.mp4) · [Extension source](https://github.com/ravhello/MyHOME/tree/feat/openwebnet-expansion-and-examples) · [Current upstream installation](https://github.com/OpenWebNet-HA/MyHOME#installation)
+**[Explore the Home Assistant showcase](https://ravhello.github.io/MyHOME/)** · [Watch the HD walkthrough](https://ravhello.github.io/MyHOME/assets/myhome-showcase.mp4) · [Extension source](https://github.com/ravhello/MyHOME/tree/feat/openwebnet-expansion-and-examples) · [Current upstream installation](https://openwebnet-ha.github.io/MyHOME/latest/getting-started/installation/)
 
 ![A Home Assistant dashboard requests a BTicino reading scene, sets the heat target to 21 °C and adjusts zone audio to 24 out of 32](docs/assets/myhome-showcase.gif)
 
@@ -33,13 +33,14 @@ describe the branch.
 
 ## Project history
 
-The extension was proposed in [upstream PR #211](https://github.com/OpenWebNet-HA/MyHOME/pull/211).
-It is a historical contribution based on MyHOME `0.9.3`. Upstream subsequently
-moved to the v2 architecture. Follow the [upstream releases and installation guide](https://github.com/OpenWebNet-HA/MyHOME)
-for current Home Assistant installations.
+The extension was based on MyHOME `0.9.3` and proposed in
+[upstream PR #211](https://github.com/OpenWebNet-HA/MyHOME/pull/211). The
+maintainers closed the pull request without merging it during the transition to
+v2. For current Home Assistant installations, follow the
+[upstream installation guide](https://openwebnet-ha.github.io/MyHOME/latest/getting-started/installation/).
 
-The original integration is maintained by the OpenWebNet-HA contributors.
-This fork and its extension use the same [AGPL-3.0 license](LICENSE).
+The OpenWebNet-HA contributors maintain the upstream integration. This
+historical fork and its extension use the [AGPL-3.0 license](LICENSE).
 
 ## Verify the showcase
 
