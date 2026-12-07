@@ -6,6 +6,16 @@
   <meta name="description" content="Try a simulated MyHOME routine for a BTicino reading room controlled through Home Assistant.">
   <meta name="color-scheme" content="light">
   <title>MyHOME fork · Reading room showcase</title>
+  <link rel="canonical" href="https://ravhello.github.io/MyHOME/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MyHOME for Home Assistant · Reading room showcase">
+  <meta property="og:description" content="Replay a scene, set a heating target and adjust speaker volume through simulated BTicino OpenWebNet services.">
+  <meta property="og:url" content="https://ravhello.github.io/MyHOME/">
+  <meta property="og:image" content="https://ravhello.github.io/MyHOME/assets/myhome-showcase-poster.jpg">
+  <meta property="og:image:alt" content="Simulated MyHOME dashboard with a reading room, heating target and speaker volume.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="676">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/portfolio/favicon.png" type="image/png">
   <link rel="stylesheet" href="assets/home-showcase.css">
   <link rel="stylesheet" href="assets/project-portfolio.css">
@@ -19,19 +29,28 @@
   <nav class="portfolio-nav" aria-label="Portfolio"><a href="/#projects">Projects</a><a href="https://github.com/ravhello/MyHOME">GitHub <span aria-hidden="true">↗</span></a></nav>
 </div></header>
   <main id="content">
-    <section class="project-hero home-hero" aria-labelledby="home-title">
-      <div class="project-wrap">
-        <header class="home-intro">
-          <div>
-            <h1 id="home-title">MyHOME for Home Assistant</h1>
-            <p class="project-lead">Run a simulated BTicino reading routine. Activate the scene, set the heating target and adjust the speaker through OpenWebNet services.</p>
-          </div>
+    <section class="project-hero" aria-labelledby="home-title">
+      <div class="project-wrap project-hero-grid">
+        <div>
+          <h1 id="home-title">MyHOME for Home Assistant</h1>
+          <p class="project-lead">Run a simulated BTicino reading routine. Activate the scene, set the heating target and adjust the speaker through OpenWebNet services.</p>
           <div class="project-actions">
             <a class="project-button" href="#routine">Try the control panel</a>
-            <a class="project-button project-button-secondary" href="assets/myhome-showcase.mp4">Watch the walkthrough</a>
+            <a class="project-button project-button-secondary" href="energy/">Try the power readback</a>
           </div>
-        </header>
-        <section class="demo home-demo" id="routine" aria-label="MyHOME reading room demo">
+        </div>
+        <figure class="project-media">
+          <video width="1280" height="720" controls muted playsinline preload="none" poster="assets/myhome-showcase-poster.jpg" aria-label="Silent walkthrough of the simulated reading routine" aria-describedby="home-walkthrough-caption">
+            <source src="assets/myhome-showcase.mp4" type="video/mp4">
+          </video>
+          <figcaption id="home-walkthrough-caption">The simulated routine switches on the reading scene, raises the target to 21 °C and sets the speaker to 24 / 32. <a href="assets/myhome-showcase.mp4">Open the video</a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="project-wrap project-section" aria-labelledby="routine-title">
+      <h2 id="routine-title">Control the reading room</h2>
+      <p>Run the full routine or send one command at a time.</p>
+      <section class="demo home-demo" id="routine" aria-label="MyHOME reading room demo">
           <p id="showcase-status" class="loading" role="status">Loading the simulated routine…</p>
           <noscript><p class="loading">Open the <a href="assets/home-showcase.json">synthetic routine fixture</a> to inspect the commands.</p></noscript>
           <div id="showcase-body" hidden>
@@ -46,8 +65,7 @@
               <output id="showcase-output" class="sr-only" aria-live="polite"></output>
             </div>
           </div>
-        </section>
-      </div>
+      </section>
     </section>
     <section class="project-section project-wrap" aria-labelledby="commands-title">
       <h2 id="commands-title">Explore the OpenWebNet commands</h2>
@@ -63,6 +81,16 @@
         <a href="https://openwebnet-ha.github.io/MyHOME/latest/getting-started/installation/">Current upstream installation guide ↗</a>
       </nav>
       <p class="project-detail">This replay uses the historical MyHOME 0.9.3 fork. The maintainers closed upstream PR #211 without merging it during the transition to v2.</p>
+    </section>
+    <section class="project-wrap project-section home-energy" aria-labelledby="energy-title">
+      <div>
+        <h2 id="energy-title">What is this lamp drawing?</h2>
+        <p>Run a separate read-only OpenWebNet request. The synthetic meter returns 28 W and shows the request and response frames.</p>
+        <p class="project-detail"><a href="energy/">Open the active-power demo</a></p>
+      </div>
+      <figure class="home-energy-media">
+        <a href="energy/"><img src="assets/readback-lamp.jpg" width="1672" height="941" loading="lazy" decoding="async" alt="A lit desk lamp beside a tablet used in the active-power readback demo"></a>
+      </figure>
     </section>
   </main>
   <footer class="portfolio-footer project-wrap"><p>Recorded simulation of the MyHOME fork.</p></footer>
